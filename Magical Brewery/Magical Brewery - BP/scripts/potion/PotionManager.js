@@ -264,7 +264,7 @@ export class PotionManager {
 		
 		
 
-		if(PotionManager.shouldPotionBreak(bottleVesselType, potionValidEffects.length)){
+		if(PotionManager.shouldPotionBreak(bottleVesselType, potionValidEffects)){
 
 			PotionManager.potionBreak(player, selectedItem, item, bottleVesselType, equipment, potionValidEffects.length-1)
 		}
@@ -288,14 +288,32 @@ export class PotionManager {
         }
 	}
 
-	static shouldPotionBreak(potionVesselType, noOfEffects){
+	static shouldPotionBreak(potionVesselType, potionEffects){
 		switch(potionVesselType){
 			case "glass":
-			return noOfEffects > 2;
+			return PotionManager.shouldGlassPotionBreak(potionEffects);
 			
 			case "amethyst":
-			return noOfEffects > 5;
+			return potionEffects.length > 5;
 		}
+	}
+
+	static shouldGlassPotionBreak(potionEffects){
+
+		if(potionEffects.length > 2){
+			return true;
+		}
+		//A bit messy but helps prevents obtaining illegal potions 
+		for(let i = 0; i < potionEffects.length; i++){
+			
+			const words = potionEffects[i].split(' ');
+			
+			if(words[words.length-1] === "II]" || words[words.length-1] === "[Echoing]"){
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	static potionBreak(player, selectedItem, item, potionVesselType, equipment, noOfEffects){
