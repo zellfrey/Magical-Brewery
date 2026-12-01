@@ -21,10 +21,82 @@
 					"name": "magical_brewery:crackling_oil",
 					"weight": 1,
 					"functions": [
-					{
-						"function": "set_count",
-						"count": {"min": 1, "max": 2}
-					}
+						{
+							"function": "set_count",
+							"count": {"min": 1, "max": 2}
+						}
+					]
+				},
+				{
+					"type": "item",
+					"name": "magical_brewery:crackling_oil",
+					"weight": 1,
+					"conditions": [
+						{
+							"condition": "match_tool",
+							"enchantments": [
+								{
+									"enchantment": "fortune",
+									"levels": {
+										"range_min": 1
+									}
+								}
+							]
+						}
+					],
+					"functions": [
+						{
+							"function": "set_count",
+							"count": {"min": 2, "max": 3}
+						}
+					]
+				},
+				{
+					"type": "item",
+					"name": "magical_brewery:crackling_oil",
+					"weight": 1,
+					"conditions": [
+						{
+							"condition": "match_tool",
+							"enchantments": [
+								{
+									"enchantment": "fortune",
+									"levels": {
+										"range_min": 2
+									}
+								}
+							]
+						}
+					],
+					"functions": [
+						{
+							"function": "set_count",
+							"count": {"min": 3, "max": 4}
+						}
+					]
+				},
+				{
+					"type": "item",
+					"name": "magical_brewery:crackling_oil",
+					"weight": 1,
+					"conditions": [
+						{
+							"condition": "match_tool",
+							"enchantments": [
+								{
+									"enchantment": "fortune",
+									"levels": {
+										"range_min": 3
+									}
+								}
+							]
+						}
+					],
+					"functions": [
+						{
+							"function": "set_count",
+							"count": {"min": 4, "max": 5}
+						}
 					]
 				}
 			]
