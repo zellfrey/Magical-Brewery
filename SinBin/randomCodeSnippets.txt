@@ -112,3 +112,22 @@ system.beforeEvents.startup.subscribe(eventData => {
         },
     });
 });
+
+
+
+TomeResearch.sendPlayerDiscoveryMessage(discoveryMessage, TOME_CHAPTERS[researchItem.part].title, 
+				`magical_brewery:tome_chapter_${researchItem.tome_chapter}.title`, player);
+			TomeResearch.removeResearchItem(player);
+
+			return;
+		}
+	}
+	static sendPlayerDiscoveryMessage(discoveryMessage, partOne, partTwo, player){
+
+		const genericDiscoveryMessage = {
+				translate: discoveryMessage,
+				with: { rawtext: [{ translate: partOne}, { translate: partTwo }] },
+			};
+
+		player.sendMessage(genericDiscoveryMessage);
+	}
