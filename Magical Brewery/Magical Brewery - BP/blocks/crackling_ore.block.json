@@ -1,0 +1,122 @@
+{
+    "format_version": "1.26.40",
+    "minecraft:block": {
+        "description": {
+            "identifier": "magical_brewery:crackling_ore",
+            "menu_category": {
+                "category": "nature"
+            },
+            "states": {
+				"magical_brewery:ore_stability":["stable", "stabilising", "unstable", "exploding"]
+			}
+        },
+        "components": {
+            "minecraft:tags": ["minecraft:is_pickaxe_item_destructible", "stone"],
+            "magical_brewery:on_entity_fall_on_crackling_ore": {},
+            "magical_brewery:ob_crackling_ore": {},
+            
+            "minecraft:loot": "loot_tables/beardedflea/blocks/crackling_ore.loot.json",
+            "minecraft:entity_fall_on": {
+                "min_fall_distance": 5
+            },
+            "minecraft:light_dampening": 4,
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 5
+            },
+            "minecraft:flammable": { 
+                "catch_chance_modifier": 5,
+                "destroy_chance_modifier": 20
+            },
+            "minecraft:destructible_by_explosion": {
+                "explosion_resistance": 1.5
+            },
+            "minecraft:redstone_conductivity": {
+                "redstone_conductor": true,
+                "allows_wire_to_step_down": true
+            },
+            "minecraft:map_color": "#4d4139",
+            "minecraft:geometry": "minecraft:geometry.full_block",
+            "minecraft:material_instances": {
+                "*": {
+                    "texture": "magical_brewery:crackling_ore_side"
+                },
+                "end": {
+                    "texture": "magical_brewery:crackling_ore_pole"
+                },
+                "up": "end",
+                "down": "end"
+            },
+			"minecraft:sound": {
+				"sound": "stone"
+			}
+        },
+        "permutations": [
+			{
+				"condition": "q.block_state('magical_brewery:ore_stability') == 'stabilising'",
+				"components": {
+					"magical_brewery:ot_crackling_ore_stabilise": {},
+                    "magical_brewery:on_entity_fall_on_crackling_ore": {},
+					"minecraft:material_instances": {
+                        "*": {
+                            "texture": "magical_brewery:crackling_ore_side_stabilising"
+                        },
+                        "end": {
+                            "texture": "magical_brewery:crackling_ore_pole_stabilising"
+                        },
+                        "up": "end",
+                        "down": "end"
+                    },
+					"minecraft:tick": {
+						"interval_range": [30,30],
+						"looping": true
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('magical_brewery:ore_stability') == 'unstable'",
+				"components": {
+					"magical_brewery:ot_crackling_ore_stabilise": {},
+                    "magical_brewery:on_entity_fall_on_crackling_ore": {},
+                    "magical_brewery:ob_crackling_ore": {},
+                    "minecraft:loot": "loot_tables/empty.json",
+					"minecraft:material_instances": {
+                        "*": {
+                            "texture": "magical_brewery:crackling_ore_side_unstable"
+                        },
+                        "end": {
+                            "texture": "magical_brewery:crackling_ore_pole_unstable"
+                        },
+                        "up": "end",
+                        "down": "end"
+                    },
+					"minecraft:tick": {
+						"interval_range": [30,30],
+						"looping": true
+					}
+				}
+			},
+			{
+				"condition": "q.block_state('magical_brewery:ore_stability') == 'exploding'",
+				"components": {
+					"magical_brewery:ot_crackling_ore_stabilise": {},
+                    "magical_brewery:ob_crackling_ore": {},
+                    "minecraft:loot": "loot_tables/empty.json",
+					"minecraft:material_instances": {
+                        "*": {
+                            "texture": "magical_brewery:crackling_ore_side_unstable"
+                        },
+                        "end": {
+                            "texture": "magical_brewery:crackling_ore_pole_unstable"
+                        },
+                        "up": "end",
+                        "down": "end"
+                    },
+					"minecraft:tick": {
+						"interval_range": [30,30],
+						"looping": true
+					}
+				}
+			}
+        ]
+    }
+}
