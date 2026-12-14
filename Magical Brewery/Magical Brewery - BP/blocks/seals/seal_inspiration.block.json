@@ -54,7 +54,7 @@
                     "allowed_faces": ["north", "south", "east", "west"],
                     "block_filter": [
                         {
-                            "tags": "q.any_tag('magical_brewery:cask')"
+                            "tags": "q.any_tag('magical_brewery:cask', 'magical_brewery:selenite_tower')"
                         }
                     ]
                     }
@@ -83,7 +83,7 @@
 							"allowed_faces": ["north"],
 							"block_filter": [
 								{
-									"tags": "q.any_tag('magical_brewery:cask')"
+									"tags": "q.any_tag('magical_brewery:cask', 'magical_brewery:selenite_tower')"
 								}
 							]
 							}
@@ -105,7 +105,7 @@
 							"allowed_faces": ["south"],
 							"block_filter": [
 								{
-									"tags": "q.any_tag('magical_brewery:cask')"
+									"tags": "q.any_tag('magical_brewery:cask', 'magical_brewery:selenite_tower')"
 								}
 							]
 							}
@@ -127,7 +127,7 @@
 							"allowed_faces": ["west"],
 							"block_filter": [
 								{
-									"tags": "q.any_tag('magical_brewery:cask')"
+									"tags": "q.any_tag('magical_brewery:cask', 'magical_brewery:selenite_tower')"
 								}
 							]
 							}
@@ -149,7 +149,7 @@
 							"allowed_faces": ["east"],
 							"block_filter": [
 								{
-									"tags": "q.any_tag('magical_brewery:cask')"
+									"tags": "q.any_tag('magical_brewery:cask', 'magical_brewery:selenite_tower')"
 								}
 							]
 							}

@@ -17,6 +17,7 @@ import "./utils/lootUtils.js"
 import "./utils/commandUtils.js"
 import "./brewersDesk.js"
 import "./cracklingOre.js"
+import "./cracklingOil.js"
 
 import {world, system, BlockPermutation} from "@minecraft/server";
 

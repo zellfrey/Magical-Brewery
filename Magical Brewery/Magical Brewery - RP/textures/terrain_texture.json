@@ -1095,6 +1095,12 @@
 		},
 		"magical_brewery:crackling_ore_side_stabilising":{
 			"textures": "textures/beardedflea/magical_brewery/blocks/crackling_ore_side_stabilising.png"
+		},
+		"magical_brewery:glowstone_selenite_tower_base":{
+			"textures": "textures/beardedflea/magical_brewery/blocks/selenite_tower_base_glowstone.png"
+		},
+		"magical_brewery:amethyst_selenite_tower_base":{
+			"textures": "textures/beardedflea/magical_brewery/blocks/selenite_tower_base_amethyst.png"
 		}
 	}
 } 

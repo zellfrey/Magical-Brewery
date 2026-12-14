@@ -1,0 +1,52 @@
+{
+    "format_version": "1.26.20",
+    "minecraft:block": {
+        "description": {
+            "identifier": "magical_brewery:amethyst_selenite_tower",
+			"menu_category": {
+				"category": "nature"
+			},
+            "traits": {
+                "minecraft:multi_block": {
+                    "enabled_states": ["minecraft:multi_block_part"],
+                    "direction": "up", 
+                    "parts": 2 
+                }
+            }
+        },
+        "components": {
+            "minecraft:tags": ["minecraft:is_pickaxe_item_destructible", "magical_brewery:selenite_tower"],
+            "minecraft:movable": {
+                "movement_type": "popped"
+            },
+            "minecraft:destructible_by_mining": {
+                "seconds_to_destroy": 5
+            },
+            "minecraft:geometry": "geometry.selenite_tower_base_v2",
+            "minecraft:material_instances": {
+                 "*": {
+					"texture": "magical_brewery:amethyst_selenite_tower_base",
+					"render_method": "opaque",
+					"ambient_occlusion": 1,
+					"face_dimming": false
+        		}
+            }
+        },
+        "permutations": [
+            {
+                "condition": "q.block_state('minecraft:multi_block_part') == 1",
+                "components": {
+                    "minecraft:geometry": "geometry.selenite_tower_top_v2",
+                    "minecraft:material_instances": {
+                        "*": {
+							"texture": "magical_brewery:amethyst_selenite_tower_base",
+							"render_method": "opaque",
+							"ambient_occlusion": 1,
+							"face_dimming": false
+						}
+                    }
+                }
+            }
+        ]
+    }
+}
