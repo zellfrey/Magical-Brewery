@@ -49,6 +49,8 @@ export class Tome {
 		const researchPartIndex = tomeData.unlocked_chapters[tomeParentChapter].findIndex(el => el === replaceChapter);
 
 		tomeData.unlocked_chapters[tomeParentChapter].splice(researchPartIndex, 1, toReplaceChapter);
+
+		return tomeData;
 	}
 
 	static getTomePlayerLastPage(player){

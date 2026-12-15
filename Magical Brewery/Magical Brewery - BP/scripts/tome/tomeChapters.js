@@ -463,7 +463,7 @@ export const TOME_CHAPTERS = {
 		exitPage: "catalysers"
 	},
 	"expansion_tier_2_2":{
-		icon: "textures/beardedflea/magical_brewery/items/crackling_oil.png",
+		icon: "textures/beardedflea/magical_brewery/tome/chapter_expansion_tier_2_2.png",
 		exitPage: "catalysers"
 	},
 	"lingering_tier_1_1":{
@@ -529,3 +529,4 @@ export const TOME_CHAPTERS = {
 	// 	page_last_opened: "Main",
 	// }
 //}
+
