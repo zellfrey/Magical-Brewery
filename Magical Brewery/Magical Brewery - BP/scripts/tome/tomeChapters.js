@@ -87,7 +87,7 @@ export const TOME_CHAPTERS = {
 	},
 	"theories_cask_effects": {
 		icon: "textures/items/potion_bottle_turtleMaster",
-		exitPage: "main"
+		exitPage: "casks"
 	},
 	//Crystallography Chapters
 	"crystallography": {
