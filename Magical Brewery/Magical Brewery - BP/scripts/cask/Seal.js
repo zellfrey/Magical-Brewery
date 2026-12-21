@@ -266,5 +266,12 @@ system.beforeEvents.startup.subscribe(eventData => {
         onPlace(e) {
             
         }
+        // beforeOnPlayerPlace(e){
+
+		// 	if(e.face === "Up" || e.face === "Down" )e.cancel = true;
+			
+		// 	const potentialPlacementBlock = getBlockFromFace(e.block, e.face)
+        //  if(!potentialPlacementBlock.isSolid) e.cancel = true;
+        // }
     });
 });
