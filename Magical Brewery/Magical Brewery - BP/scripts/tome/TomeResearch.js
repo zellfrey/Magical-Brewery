@@ -248,7 +248,7 @@ export class TomeResearch {
 		
 		if(tomeData.unlocked_chapters[extraChapters.parent_chapter] === undefined){
 			
-			Tome.addTomeToUnlockChapter(player, tomeData, enhancementType);
+			Tome.addTomeToLearnData(player, tomeData, enhancementType);
 			
 			return;
 		}
@@ -266,7 +266,11 @@ export class TomeResearch {
 			}
 			
 			player.setDynamicProperty('magical_brewery:tome_data_v2', JSON.stringify(tomeData));
-			player.sendMessage({ translate: "magical_brewery:message.tome_research_extra_chapter"});
+			const tomeResearchExtraChapterMessage = {
+				translate: "magical_brewery:message.tome_research_extra_chapter",
+				with: { rawtext: [{ translate: `magical_brewery:tome_chapter_${extraChapters.replace}.title`}, ] },
+			};
+			player.sendMessage(tomeResearchExtraChapterMessage);
 		}
 	}
 
