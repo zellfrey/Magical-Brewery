@@ -1,6 +1,7 @@
 import {system, world} from '@minecraft/server';
 import {ActionFormData} from "@minecraft/server-ui";
 import {TOME_CHAPTERS, PAGES_CHAPTERS} from "tome/tomeChapters.js"
+import {TOME_RESEARCH_EXTRA_CHAPTERS} from "tome/tomeResearchData.js"
 import {getPagesChapters, addChaptersToPlayerTomeData} from "tome/pages.js"
 
 export class Tome {
@@ -33,15 +34,54 @@ export class Tome {
 		return;
 	}
 	
-	static addTomeToUnlockChapter(player, tomePlayerData, extraChapter){
+	static addTomeToLearnData(player, tomePlayerData, enhancementType){
 		
-		if(tomePlayerData.to_unlock_chapters === undefined) tomePlayerData.to_unlock_chapters = [];
+		if(tomePlayerData.to_learn_chapters === undefined) tomePlayerData.to_learn_chapters = [];
 		
-		if(tomePlayerData.to_unlock_chapters.includes(extraChapter)) return;
+		if(tomePlayerData.to_learn_chapters.includes(enhancementType)) return;
 		
-		tomePlayerData.to_unlock_chapters.push(extraChapter);
+		tomePlayerData.to_learn_chapters.push(enhancementType);
 		
 		player.setDynamicProperty('magical_brewery:tome_data_v2', JSON.stringify(tomePlayerData));
+	}
+
+	static addExtraChaptersFromToLearnData(tomePlayerData, pagesChapters, player){
+		
+		
+		if(tomePlayerData.to_learn_chapters === undefined) return tomePlayerData;
+		
+		const playerToLearnChapters = tomePlayerData.to_learn_chapters
+		let learntExtraChapters = false;
+
+		for (const [key, value] of Object.entries(pagesChapters)) {
+			for(const extraChapter of playerToLearnChapters){
+				const extraChapterObj = TOME_RESEARCH_EXTRA_CHAPTERS.get(extraChapter);
+				
+				if(extraChapterObj.parent_chapter !== key) continue;
+				
+				if(extraChapterObj.replace){
+
+					tomePlayerData = Tome.replaceChapter(tomePlayerData, extraChapterObj.parent_chapter, extraChapterObj.replace, extraChapterObj.chapter)
+				}
+				else{
+					tomePlayerData.unlocked_chapters[extraChapterObj.parent_chapter].push(extraChapterObj.chapter);
+				}
+
+				const chapterToLearnIndex = tomePlayerData.to_learn_chapters.findIndex(el => el === extraChapter);
+				tomePlayerData.to_learn_chapters.splice(chapterToLearnIndex, 1);
+
+				learntExtraChapters = true;
+			}
+		}
+
+		if(learntExtraChapters) Tome.sendMessageLearntExtraChapters(player);
+
+		return tomePlayerData;
+	}
+
+	static sendMessageLearntExtraChapters(player){
+		player.sendMessage({ translate: `magical_brewery:message.tome_research_pages_extra_chapter`});
+		return;
 	}
 	
 	static replaceChapter(tomeData, tomeParentChapter, replaceChapter, toReplaceChapter){

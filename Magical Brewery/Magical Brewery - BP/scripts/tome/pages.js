@@ -36,8 +36,10 @@ function addPagesChaptersToPlayer(player, pagesParameters, pagesChapters){
 	if(!doesPlayerMeetChapterRequirements(player, tomePlayerData, pagesParameters)) return;
 	
 	//We set players last page as the obtained chapter to show whats been added
-	tomePlayerData = addChaptersToPlayerTomeData(tomePlayerData, pagesChapters)
-
+	tomePlayerData = addChaptersToPlayerTomeData(tomePlayerData, pagesChapters, player, pagesParameters.tome_chapter)
+	
+	tomePlayerData = Tome.addExtraChaptersFromToLearnData(tomePlayerData, pagesChapters, player);
+	
 	tomePlayerData.page_last_opened = pagesParameters.tome_parent_chapter;
 	
 	player.setDynamicProperty('magical_brewery:tome_data_v2', JSON.stringify(tomePlayerData))
@@ -105,7 +107,7 @@ function displayPagesFormData(form, player, pagesChapters, pagesData){
 	});
 }
 
-export function addChaptersToPlayerTomeData(tomePlayerData, pagesChapters){
+export function addChaptersToPlayerTomeData(tomePlayerData, pagesChapters, player, pagesMainChapter){
 
 	let tomeMainPage = tomePlayerData.unlocked_chapters["main"];
 
@@ -113,7 +115,7 @@ export function addChaptersToPlayerTomeData(tomePlayerData, pagesChapters){
 		
 		if(tomePlayerData.unlocked_chapters[key] && tomePlayerData.unlocked_chapters[key].length != 0){
 				
-			values.forEach(el => tomePlayerData.unlocked_chapters[key].push(el))
+			values.forEach(el => tomePlayerData.unlocked_chapters[key].push(el));
 
 		}else{
 			tomePlayerData.unlocked_chapters[key] = values;
@@ -126,7 +128,20 @@ export function addChaptersToPlayerTomeData(tomePlayerData, pagesChapters){
 		tomePlayerData.unlocked_chapters["main"].sort();
 	}
 
+	sendMessagePageChaptersAdded(player, pagesMainChapter);
+	
 	return tomePlayerData;
+}
+
+function sendMessagePageChaptersAdded(player, pagesMainChapter){
+	player.dimension.playSound("ui.cartography_table.take_result", player.location, {volume: 0.6, pitch: 1})
+
+	const pagesAddedMessage = {
+	translate: "magical_brewery:message.tome.chapter_pages.added",
+	with: { rawtext: [{ translate: `magical_brewery:tome_chapter_${pagesMainChapter}.title` }] },
+	};
+	
+	player.sendMessage(pagesAddedMessage);
 }
 
 function destroyItemChapterPages(player, pagesChapter){
@@ -134,13 +149,5 @@ function destroyItemChapterPages(player, pagesChapter){
 	const selectedItem = equipment.getEquipment('Mainhand');
 	
 	setMainHand(player, equipment, selectedItem, undefined);
-	
-	player.dimension.playSound("ui.cartography_table.take_result", player.location, {volume: 0.6, pitch: 1})
-
-	const pagesAddedMessage = {
-	translate: "magical_brewery:message.tome.chapter_pages.added",
-	with: { rawtext: [{ translate: `magical_brewery:tome_chapter_${pagesChapter}.title` }] },
-	};
-	
-	player.sendMessage(pagesAddedMessage);
 }
+

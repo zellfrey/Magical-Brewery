@@ -618,6 +618,7 @@ magical_brewery:message.tome_research_potion.enhanced_discovered=I already know 
 magical_brewery:message.tome_research_potion.enhanced_progression=This %s has been enhanced with %s.
 magical_brewery:message.tome_research_potion.enhanced_discovery=I am now confident that %s can create %s.
 magical_brewery:message.tome_research_extra_chapter=I can also use this new knowledge to further my understanding of %s.
+magical_brewery:message.tome_research_pages_extra_chapter=I have some other notes that can help me expand on this chapter that I just added...
 
 magical_brewery:message.tome_research_potion.lingering_progression=This potion has been enhanced with a catalyst that I don't know. I should find out what that catalyst is first.
 
