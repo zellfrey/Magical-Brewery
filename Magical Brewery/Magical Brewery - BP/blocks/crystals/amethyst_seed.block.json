@@ -36,7 +36,7 @@
 			"minecraft:placement_filter": {
 				"conditions": [
 					{
-					"block_filter": ["magical_brewery:budding_pure_quartz", "minecraft:quartz_ore"]
+					"block_filter": ["minecraft:budding_amethyst"]
 					}
 				]
 			},
